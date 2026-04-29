@@ -18,6 +18,7 @@ configs/
 docs/                        工程说明
 images/                      CCPD/Roboflow YOLO 格式数据集
 input/                       放待测试图片的默认输入目录
+ui.py                        本地桌面 UI，左侧输入图片，右侧显示识别结果
 scripts/
   audit_dataset.py           检查检测数据集标签
   train_detector.py          训练 YOLO 车牌检测模型
@@ -129,6 +130,32 @@ outputs\crops    裁剪车牌图片
 ```
 
 ## 检测 + OCR 识别
+
+### 桌面 UI
+
+运行：
+
+```powershell
+.\.venv\Scripts\python.exe ui.py
+```
+
+界面使用方式：
+
+```text
+左侧点击“选择图片”加载原图
+点击“识别当前图片”
+右侧显示带框识别图和识别详情
+```
+
+UI 的中间结果会保留在：
+
+```text
+outputs\ui\vis_ocr
+outputs\ui\crops
+outputs\ui\ocr_raw
+```
+
+### 批量命令行
 
 把要测试的图片放到：
 
