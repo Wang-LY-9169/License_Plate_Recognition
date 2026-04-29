@@ -15,6 +15,7 @@
 configs/
   datasets/                  YOLO 数据集配置
   models/                    YOLO 训练参数
+  pipeline.yaml              推理流程默认配置，包含当前检测模型路径
 docs/                        工程说明
 images/                      CCPD/Roboflow YOLO 格式数据集
 input/                       放待测试图片的默认输入目录
@@ -32,6 +33,7 @@ tests/                       单元测试
 weights/
   yolov8n.pt                 YOLOv8n 预训练权重
   detector_best.pt           当前训练好的车牌检测模型
+  ltt_all_best.pt            当前默认使用的车牌检测模型
 ```
 
 `outputs/` 和 `runs/` 是运行后自动生成的结果目录，已加入 `.gitignore`。
@@ -130,6 +132,30 @@ outputs\crops    裁剪车牌图片
 ```
 
 ## 检测 + OCR 识别
+
+默认推理配置位于：
+
+```text
+configs\pipeline.yaml
+```
+
+当前默认检测模型：
+
+```text
+weights\ltt_all_best.pt
+```
+
+以后切换 YOLO 检测模型，只需要改：
+
+```yaml
+detector_weights: weights/ltt_all_best.pt
+```
+
+也可以运行时临时指定：
+
+```powershell
+.\.venv\Scripts\python.exe run.py --weights weights\detector_best.pt
+```
 
 ### 桌面 UI
 
@@ -246,13 +272,13 @@ images/train/images/xxx.jpg    皖AD04079
 
 ## 当前模型表现
 
-当前保留的检测模型：
+当前默认使用的检测模型：
 
 ```text
-weights\detector_best.pt
+weights\ltt_all_best.pt
 ```
 
-此前在 test 集 5006 张图片上评估结果约为：
+`weights\detector_best.pt` 是此前训练保留的检测模型备份。它此前在 test 集 5006 张图片上评估结果约为：
 
 ```text
 Precision: 0.995

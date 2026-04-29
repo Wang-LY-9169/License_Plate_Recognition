@@ -19,6 +19,7 @@ from ultralytics import YOLO
 
 from scripts.predict_plate_ocr import (
     DEFAULT_CONF,
+    DEFAULT_LANG,
     DEFAULT_WEIGHTS,
     clean_plate_text,
     create_ocr,
@@ -159,7 +160,7 @@ class PlateRecognitionApp:
         if self.detector is None:
             self.detector = YOLO(str(self.weights))
         if self.ocr is None:
-            self.ocr = create_ocr("ch")
+            self.ocr = create_ocr(DEFAULT_LANG)
 
         results = self.detector.predict(source=str(image_path), conf=conf, save=False)
         rows: list[dict[str, Any]] = []

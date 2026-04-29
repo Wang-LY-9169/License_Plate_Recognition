@@ -28,14 +28,19 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from ultralytics import YOLO
 
+from src.lpr.config import load_pipeline_config
+
 
 os.environ.setdefault("PADDLE_PDX_ENABLE_MKLDNN_BYDEFAULT", "0")
 os.environ.setdefault("FLAGS_use_mkldnn", "0")
 
-DEFAULT_WEIGHTS = r"weights\detector_best.pt"
-DEFAULT_SOURCE = r"input"
-DEFAULT_CONF = 0.25
-DEFAULT_OUT = r"outputs\result"
+PIPELINE_CONFIG = load_pipeline_config()
+DEFAULT_WEIGHTS = str(PIPELINE_CONFIG.get("detector_weights", r"weights\detector_best.pt"))
+DEFAULT_SOURCE = str(PIPELINE_CONFIG.get("default_source", "input"))
+DEFAULT_CONF = float(PIPELINE_CONFIG.get("confidence", 0.25))
+DEFAULT_OUT = str(PIPELINE_CONFIG.get("default_output", r"outputs\result"))
+DEFAULT_LANG = str(PIPELINE_CONFIG.get("ocr_lang", "ch"))
+DEFAULT_PAD = float(PIPELINE_CONFIG.get("crop_padding", 0.06))
 DEFAULT_FONT_CANDIDATES = (
     r"C:\Windows\Fonts\msyh.ttc",
     r"C:\Windows\Fonts\simhei.ttf",
@@ -49,8 +54,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--source", default=DEFAULT_SOURCE, help="Image, directory, video, or camera id.")
     parser.add_argument("--conf", type=float, default=DEFAULT_CONF, help="YOLO confidence threshold.")
     parser.add_argument("--out", default=DEFAULT_OUT, help="Output directory.")
-    parser.add_argument("--lang", default="ch", help="PaddleOCR language, usually 'ch' for Chinese plates.")
-    parser.add_argument("--pad", type=float, default=0.06, help="Extra crop padding ratio around detected plate.")
+    parser.add_argument("--lang", default=DEFAULT_LANG, help="PaddleOCR language, usually 'ch' for Chinese plates.")
+    parser.add_argument("--pad", type=float, default=DEFAULT_PAD, help="Extra crop padding ratio around detected plate.")
     return parser.parse_args()
 
 

@@ -23,11 +23,13 @@ from pathlib import Path
 import cv2
 from ultralytics import YOLO
 
+from src.lpr.config import load_pipeline_config
 
-DEFAULT_WEIGHTS = r"weights\detector_best.pt"
-DEFAULT_SOURCE = r"C:\Users\10698\Desktop\chepai\picture"
-DEFAULT_CONF = 0.25
-DEFAULT_OUT = r"E:\GST\cpsb\License_Plate_Recognition\outputs"
+PIPELINE_CONFIG = load_pipeline_config()
+DEFAULT_WEIGHTS = str(PIPELINE_CONFIG.get("detector_weights", r"weights\detector_best.pt"))
+DEFAULT_SOURCE = str(PIPELINE_CONFIG.get("default_source", "input"))
+DEFAULT_CONF = float(PIPELINE_CONFIG.get("confidence", 0.25))
+DEFAULT_OUT = str(PIPELINE_CONFIG.get("default_output", r"outputs\result"))
 
 
 def parse_args() -> argparse.Namespace:

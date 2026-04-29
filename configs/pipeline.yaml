@@ -1,0 +1,6 @@
+detector_weights: weights/ltt_all_best.pt
+default_source: input
+default_output: outputs/result
+confidence: 0.25
+ocr_lang: ch
+crop_padding: 0.06
