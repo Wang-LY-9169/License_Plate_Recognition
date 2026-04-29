@@ -1,0 +1,14 @@
+ultralytics>=8.4.41
+opencv-python>=4.8
+numpy>=1.26
+Pillow>=10.0
+PyYAML>=6.0
+tqdm>=4.66
+onnxruntime>=1.18
+pytest>=8.0
+
+# Optional: needed by scripts/predict_plate_ocr.py for license plate text OCR.
+# Install PaddlePaddle from the official CPU or GPU index before installing paddleocr.
+# CPU example:
+# python -m pip install paddlepaddle==3.3.0 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
+# python -m pip install paddleocr

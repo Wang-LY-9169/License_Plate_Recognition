@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+outputs/
+runs/
+*.cache
+images/
+input/*
+!input/README.md
+
+# Keep local weights out of Git unless explicitly needed.
+weights/*.onnx
+
+*.log
